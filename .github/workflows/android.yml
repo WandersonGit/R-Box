@@ -17,6 +17,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: '3.38.5'
       - name: Generate Android scaffold
         run: |
           flutter create --platforms=android --org com.rbox --project-name r_box --no-pub /tmp/rbox_scaffold
