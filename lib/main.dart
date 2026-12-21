@@ -42,7 +42,7 @@ class _LoginPageState extends State<LoginPage> {
           const SizedBox(height: 24),
           AnimatedScale(scale: pressed ? .95 : 1, duration: const Duration(milliseconds: 120),
             child: DecoratedBox(decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), gradient: const LinearGradient(colors: [Color(0xFF007D79), Color(0xFF1754C9)])),
-              child: Material(color: Colors.transparent, child: InkWell(borderRadius: BorderRadius.circular(18), onHighlightChanged: (v) => setState(() => pressed = v), onTap: () { HapticFeedback.lightImpact(); if (form.currentState!.validate()) { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Prévia visual: integração com a API ainda não disponível.'))); } }, child: const Padding(padding: EdgeInsets.all(18), child: Text('Entrar', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 16)))))),
+              child: Material(color: Colors.transparent, child: InkWell(borderRadius: BorderRadius.circular(18), onHighlightChanged: (v) => setState(() => pressed = v), onTap: () { HapticFeedback.lightImpact(); if (form.currentState!.validate()) { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Prévia visual: integração com a API ainda não disponível.'))); } }, child: const Padding(padding: EdgeInsets.all(18), child: Text('Entrar', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 16))))))),
           const SizedBox(height: 20),
           const Text('Prévia • 0.1.0', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFF94A3B8), fontSize: 12)),
         ])),
