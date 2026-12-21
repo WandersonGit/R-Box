@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,3 +29,13 @@ jobs:
         with:
           name: R-Box-0.1.0-debug
           path: build/app/outputs/flutter-apk/app-debug.apk
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-debug.apk R-Box-0.1.0.apk
+          if gh release view v0.1.0 >/dev/null 2>&1; then
+            gh release upload v0.1.0 R-Box-0.1.0.apk --clobber
+          else
+            gh release create v0.1.0 R-Box-0.1.0.apk --target "$GITHUB_SHA" --title "R-Box 0.1.0" --notes "Prévia visual de login. API ainda não integrada." --prerelease
+          fi
